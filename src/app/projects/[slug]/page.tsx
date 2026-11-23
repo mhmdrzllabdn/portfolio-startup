@@ -18,24 +18,17 @@ export async function generateStaticParams() {
   const slugs = projectsData.map((project) => ({
     slug: project.slug,
   }));
-  // Backwards compatibility aliases so legacy project URLs never 404
-  slugs.push(
-    { slug: "aureo-studio" },
-    { slug: "github" },
-    { slug: "wildhorn-runner" },
-    { slug: "nexus-finance" }
-  );
+  // Backwards compatibility alias so /projects/aureo-studio never 404s
+  slugs.push({ slug: "aureo-studio" });
   return slugs;
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  // Resolve current slugs or legacy aliases cleanly
-  const project =
-    projectsData.find((p) => p.slug === slug) ||
-    (slug === "github" || slug === "aureo-studio"
-      ? projectsData.find((p) => p.slug === "personal-portfolio")
-      : projectsData[0]);
+  // Handle alias for aureo-studio -> github
+  const project = projectsData.find(
+    (p) => p.slug === slug || (slug === "aureo-studio" && p.slug === "github")
+  );
 
   if (!project) {
     notFound();
@@ -50,11 +43,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {/* Breadcrumb / Back Link */}
           <div className="mb-8">
             <Link
-              href="/#projects"
+              href="/#work"
               className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-neutral-600 hover:text-black transition-colors group"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              <span>BACK TO SELECTED PROJECTS</span>
+              <span>BACK TO SELECTED WORKS</span>
             </Link>
           </div>
 
@@ -162,11 +155,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </section>
               )}
 
-              {/* What I Learned */}
+              {/* Measured Outcomes */}
               {project.keyAchievements && (
                 <section>
                   <h2 className="text-xs font-mono font-bold text-neutral-500 mb-4 uppercase tracking-wider">
-                    WHAT I LEARNED FROM THIS PROJECT
+                    OUTCOME
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {project.keyAchievements.map((item, idx) => (

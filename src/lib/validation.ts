@@ -17,25 +17,25 @@ export function validateContactForm(data: {
   const errors: Record<string, string> = {};
 
   if (!data.name || typeof data.name !== "string" || data.name.trim().length < 2) {
-    errors.name = "Please enter your name (at least 2 characters).";
+    errors.name = "Name is required and must be at least 2 characters.";
   } else if (data.name.trim().length > 120) {
-    errors.name = "Name is a bit too long (maximum 120 characters).";
+    errors.name = "Name must not exceed 120 characters.";
   }
 
   if (!data.email || typeof data.email !== "string" || !validateEmail(data.email)) {
-    errors.email = "Please enter a valid email address so I can reply to you.";
+    errors.email = "Please enter a valid email address.";
   } else if (data.email.trim().length > 255) {
     errors.email = "Email address must not exceed 255 characters.";
   }
 
   if (!data.subject || typeof data.subject !== "string" || data.subject.trim().length < 3) {
-    errors.subject = "Please add a short subject (at least 3 characters).";
+    errors.subject = "Subject or project scope is required (min 3 characters).";
   } else if (data.subject.trim().length > 200) {
     errors.subject = "Subject must not exceed 200 characters.";
   }
 
   if (!data.message || typeof data.message !== "string" || data.message.trim().length < 10) {
-    errors.message = "Please write a little more in your message (at least 10 characters).";
+    errors.message = "Message is required and must be at least 10 characters.";
   } else if (data.message.trim().length > 3000) {
     errors.message = "Message must not exceed 3000 characters.";
   }

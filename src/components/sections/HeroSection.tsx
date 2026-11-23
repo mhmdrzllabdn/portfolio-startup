@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 
 export default function HeroSection() {
@@ -16,6 +16,7 @@ export default function HeroSection() {
     const yPct = (e.clientY - rect.top) / rect.height - 0.5;
     setMouseOffset({ x: xPct * 10, y: yPct * 10 });
 
+    // Interactive spotlight coordinates
     const mouseX = ((e.clientX - rect.left) / rect.width) * 100;
     const mouseY = ((e.clientY - rect.top) / rect.height) * 100;
     heroRef.current.style.setProperty("--mouse-x", `${mouseX}%`);
@@ -50,84 +51,87 @@ export default function HeroSection() {
             01
           </div>
           <div className="vertical-lr text-[11px] font-mono tracking-widest text-neutral-400 uppercase font-medium hover:text-black transition-colors whitespace-nowrap">
-            Introduction
+            Web Developer
           </div>
           <div className="text-[11px] font-mono text-neutral-400 font-semibold tracking-wider">
-            ID
+            2026
           </div>
         </div>
 
         {/* Main Hero Body */}
         <div className="flex-1 min-w-0 pl-0 sm:pl-6 md:pl-10 lg:pl-12 pt-3 sm:pt-8 pb-0">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
             {/* Left Content */}
-            <div className="lg:col-span-7 flex flex-col justify-between self-stretch pb-8 sm:pb-14 pt-2">
+            <div className="lg:col-span-7 flex flex-col justify-between self-stretch pb-8 sm:pb-16 pt-2">
               <div>
-                {/* Personal Greeting Badge */}
-                <RevealOnScroll delayMs={30}>
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-neutral-200 text-xs font-mono text-neutral-700 mb-5 sm:mb-6 shadow-2xs">
-                    <span className="w-2 h-2 rounded-full bg-emerald-600" />
-                    <span className="font-semibold text-black">Hi, I&apos;m Rizal.</span>
-                    <span className="text-neutral-300">|</span>
-                    <span className="inline-flex items-center gap-1 text-neutral-500">
-                      <MapPin className="w-3 h-3" />
-                      Gresik, Indonesia
-                    </span>
-                  </div>
-                </RevealOnScroll>
 
-                {/* Main Headline */}
-                <RevealOnScroll delayMs={70}>
-                  <div className="mb-5 sm:mb-7">
-                    <h1 className="font-heading font-extrabold text-3xl sm:text-5xl md:text-6xl xl:text-[64px] text-neutral-950 tracking-[-0.03em] leading-[1.08]">
-                      I turn ideas into websites and applications that people can actually use.
+                {/* Big Headline */}
+                <RevealOnScroll delayMs={60}>
+                  <div className="mb-4 sm:mb-8">
+                    <h1 className="hero-giant-title text-5xl sm:text-8xl md:text-9xl lg:text-[130px] xl:text-[145px] font-normal text-neutral-950 tracking-[-0.04em] leading-[0.88] select-none">
+                      Hello
                     </h1>
                   </div>
                 </RevealOnScroll>
 
-                {/* Supporting Content */}
-                <RevealOnScroll delayMs={130}>
-                  <div className="space-y-3.5 max-w-2xl mb-8 sm:mb-10 font-sans">
-                    <p className="text-sm sm:text-base md:text-lg text-neutral-700 font-normal leading-relaxed">
-                      I&apos;m <strong className="font-semibold text-black">Muhammad Rizal Abidin</strong>, a web developer from Gresik, Indonesia. I enjoy building websites, exploring how applications work under the hood, and turning ideas into something real through code.
+                {/* Subtitle / Description */}
+                <RevealOnScroll delayMs={140}>
+                  <div className="space-y-3 max-w-2xl mb-8 sm:mb-12 font-sans">
+                    <p className="text-sm sm:text-base md:text-lg lg:text-xl text-neutral-700 font-normal leading-relaxed">
+                      I am <strong className="font-semibold text-black">Muhammad Rizal Abidin</strong>, a web developer focused on building functional, well-structured, and user-friendly websites and digital systems.
                     </p>
                     <p className="text-xs sm:text-sm md:text-base text-neutral-600 font-normal leading-relaxed">
-                      Most of my recent work revolves around web-based tools—like a digital archive platform I built for managing internship (PKL) records—where clean data organization and a straightforward interface really matter.
+                      I aim to create practical digital solutions that meet real needs, provide a clear user experience, and remain easy to maintain.
                     </p>
                   </div>
                 </RevealOnScroll>
 
-                {/* Primary & Secondary CTAs (All screens) */}
-                <RevealOnScroll delayMs={170}>
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-8">
-                    <a
-                      href="#projects"
-                      className="inline-flex items-center justify-center gap-2.5 bg-black hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold tracking-wide py-3.5 px-6 transition-all active:scale-[0.98] shadow-xs group"
-                    >
-                      <span>Explore My Projects</span>
-                      <ArrowDown className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                    </a>
-                    <a
-                      href="#contact"
-                      className="inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-100 border border-neutral-300 hover:border-black text-black text-xs sm:text-sm font-semibold tracking-wide py-3.5 px-6 transition-all active:scale-[0.98] group"
-                    >
-                      <span>Get in Touch</span>
-                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  </div>
-                </RevealOnScroll>
+                {/* Mobile Quick Action Buttons */}
+                <div className="flex sm:hidden flex-col gap-2.5 mb-8">
+                  <a
+                    href="#work"
+                    className="inline-flex items-center justify-center gap-2 w-full bg-black text-white text-xs font-semibold py-3 px-4 transition-all active:scale-[0.98] shadow-xs"
+                  >
+                    <span>View Solutions</span>
+                    <ArrowDown className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center justify-center gap-2 w-full bg-white border border-neutral-300 text-black text-xs font-semibold py-3 px-4 transition-all active:scale-[0.98]"
+                  >
+                    <span>Get In Touch</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
 
-              {/* Bottom Quick Summary Strip */}
-              <RevealOnScroll delayMs={210}>
-                <div className="hidden sm:flex items-center justify-between pt-6 border-t border-neutral-200/80 text-xs font-mono text-neutral-500">
-                  <span>CURRENT FOCUS: FULL-STACK WEB APPLICATIONS &amp; ARCHIVE SYSTEMS</span>
+              {/* Bottom CTA Desktop/Tablet Indicator */}
+              <RevealOnScroll delayMs={200}>
+                <div className="hidden sm:flex items-center justify-between pt-6 sm:pt-8 border-t border-neutral-200/80">
                   <a
-                    href="#what-i-build"
-                    className="text-neutral-700 hover:text-black font-semibold underline underline-offset-4 decoration-neutral-300 hover:decoration-black transition-colors"
+                    href="#work"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-neutral-800 hover:text-black tracking-wide group transition-colors"
                   >
-                    What I Like to Build ↓
+                    <span>Scroll Down</span>
+                    <ArrowDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-1" />
                   </a>
+
+                  <div className="flex items-center gap-4">
+                    <a
+                      href="#work"
+                      className="text-xs font-medium text-neutral-600 hover:text-black transition-colors underline underline-offset-4 decoration-neutral-300 hover:decoration-black flex items-center gap-1"
+                    >
+                      <span>View Solutions</span>
+                      <Sparkles className="w-3 h-3 text-neutral-400" />
+                    </a>
+                    <span className="text-neutral-300">•</span>
+                    <a
+                      href="#contact"
+                      className="text-xs font-medium text-neutral-600 hover:text-black transition-colors underline underline-offset-4 decoration-neutral-300 hover:decoration-black"
+                    >
+                      Get In Touch
+                    </a>
+                  </div>
                 </div>
               </RevealOnScroll>
             </div>
@@ -148,7 +152,7 @@ export default function HeroSection() {
                   />
                   <Image
                     src="/images/reza-portrait-editorial.jpg"
-                    alt="Portrait of Muhammad Rizal Abidin, Web Developer from Gresik, Indonesia"
+                    alt="Muhammad Rizal Abidin — Web Developer"
                     fill
                     priority
                     sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 40vw"

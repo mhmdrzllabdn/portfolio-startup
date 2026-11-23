@@ -1,4 +1,4 @@
-import { Technology } from "@/types";
+import { Technology, TechnologyCategory } from "@/types";
 
 export const technologiesData: Technology[] = [
   // 1. Frontend
@@ -7,8 +7,7 @@ export const technologiesData: Technology[] = [
     name: "HTML5",
     category: "frontend",
     group: "Frontend",
-    description:
-      "I use semantic HTML tags to structure web pages clearly, build forms, and make sure content is readable across browsers.",
+    description: "Building semantic web document structures and accessible page foundations",
     documentationUrl: "https://developer.mozilla.org/en-US/docs/Glossary/HTML5",
     badge: "Markup",
   },
@@ -17,8 +16,7 @@ export const technologiesData: Technology[] = [
     name: "CSS3",
     category: "frontend",
     group: "Frontend",
-    description:
-      "Used for styling page layouts with Flexbox and Grid, adjusting spacing for mobile screens, and adding subtle hover transitions.",
+    description: "Crafting responsive layouts, visual design systems, and animations",
     documentationUrl: "https://developer.mozilla.org/en-US/docs/Web/CSS",
     badge: "Styling",
   },
@@ -27,38 +25,34 @@ export const technologiesData: Technology[] = [
     name: "JavaScript",
     category: "frontend",
     group: "Frontend",
-    description:
-      "My core language for handling button clicks, form validation, interactive modals, and fetching data from backend APIs.",
+    description: "Powering interactive user interfaces, client-side logic, and DOM manipulation",
     documentationUrl: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-    badge: "Language",
+    badge: "Scripting",
   },
   {
     id: 4,
     name: "TypeScript",
     category: "frontend",
     group: "Frontend",
-    description:
-      "I use TypeScript in React and Next.js projects like this portfolio to catch typos and data structure mistakes while coding.",
+    description: "Static type system for scalable, robust, and maintainable application code",
     documentationUrl: "https://www.typescriptlang.org",
-    badge: "Typed JS",
+    badge: "Type-Safe",
   },
   {
     id: 5,
-    name: "React",
+    name: "React.js",
     category: "frontend",
     group: "Frontend",
-    description:
-      "Used to build component-based user interfaces, manage interactive state (like search filters and tabs), and connect frontend pages to APIs.",
+    description: "Building reusable, reactive component hierarchies and modern UI state flows",
     documentationUrl: "https://react.dev",
-    badge: "UI Library",
+    badge: "Library",
   },
   {
     id: 6,
     name: "Tailwind CSS",
     category: "frontend",
     group: "Frontend",
-    description:
-      "My go-to styling tool for building responsive layouts quickly and keeping spacing, typography, and colors consistent.",
+    description: "Utility-first CSS framework for rapid and consistent design system implementation",
     documentationUrl: "https://tailwindcss.com",
     badge: "Utility CSS",
   },
@@ -67,10 +61,9 @@ export const technologiesData: Technology[] = [
     name: "Bootstrap",
     category: "frontend",
     group: "Frontend",
-    description:
-      "Used in earlier web projects and school assignments to put together responsive grids, navigation bars, and form layouts.",
+    description: "Responsive grid systems and accessible layout components for fast prototyping",
     documentationUrl: "https://getbootstrap.com",
-    badge: "CSS Framework",
+    badge: "CSS Grid",
   },
 
   // 2. Backend
@@ -79,8 +72,7 @@ export const technologiesData: Technology[] = [
     name: "PHP",
     category: "backend",
     group: "Backend",
-    description:
-      "Used for server-side form handling, connecting web pages to MySQL databases, and building classic CRUD web applications.",
+    description: "Server-side language for dynamic web processing, scripting, and backend logic",
     documentationUrl: "https://www.php.net",
     badge: "Server-Side",
   },
@@ -89,8 +81,7 @@ export const technologiesData: Technology[] = [
     name: "Node.js",
     category: "backend",
     group: "Backend",
-    description:
-      "I use Node.js (often with Express or Next.js API routes) to run JavaScript on the server, handle file uploads, and query databases.",
+    description: "Server-side JavaScript runtime for performant microservices and backend APIs",
     documentationUrl: "https://nodejs.org",
     badge: "Runtime",
   },
@@ -99,10 +90,9 @@ export const technologiesData: Technology[] = [
     name: "REST API",
     category: "backend",
     group: "Backend",
-    description:
-      "How I connect frontend React pages with backend data—sending and receiving JSON over HTTP endpoints for login, search, and CRUD tasks.",
+    description: "Standard architectural protocol for client-server communication and JSON serialization",
     documentationUrl: "https://restfulapi.net",
-    badge: "API Pattern",
+    badge: "Architecture",
   },
 
   // 3. Database
@@ -111,20 +101,18 @@ export const technologiesData: Technology[] = [
     name: "MySQL",
     category: "database",
     group: "Database",
-    description:
-      "Used with PHP and local development environments (like Laragon/XAMPP) to store relational tables for archive and student records.",
+    description: "Relational database management system for structured data storage and SQL queries",
     documentationUrl: "https://www.mysql.com",
-    badge: "Relational DB",
+    badge: "RDBMS",
   },
   {
     id: 12,
     name: "PostgreSQL",
     category: "database",
     group: "Database",
-    description:
-      "Used in my PKL Digital Archive project (with Prisma ORM) and this portfolio's contact form to store structured data and relationships.",
+    description: "Enterprise-grade open-source relational database with robust ACID compliance",
     documentationUrl: "https://www.postgresql.org",
-    badge: "Relational DB",
+    badge: "SQL Database",
   },
 
   // 4. Tools
@@ -133,8 +121,7 @@ export const technologiesData: Technology[] = [
     name: "Git",
     category: "tool",
     group: "Tools",
-    description:
-      "I use Git daily to track code changes, create commits as I finish features, and safely roll back when an experiment doesn't work.",
+    description: "Distributed version control system for tracking source code revisions and history",
     documentationUrl: "https://git-scm.com",
     badge: "Version Control",
   },
@@ -143,20 +130,18 @@ export const technologiesData: Technology[] = [
     name: "GitHub",
     category: "tool",
     group: "Tools",
-    description:
-      "Where I store my project repositories, back up my source code, and connect web projects for automatic deployment.",
-    documentationUrl: "https://github.com/mhmdrzllabdn",
-    badge: "Repositories",
+    description: "Cloud platform for repository hosting, team collaboration, and CI-CD pipelines",
+    documentationUrl: "https://github.com",
+    badge: "Repository",
   },
   {
     id: 15,
     name: "Visual Studio Code",
     category: "tool",
     group: "Tools",
-    description:
-      "My main code editor for writing HTML, TypeScript, React, and SQL, running terminal commands, and debugging applications.",
+    description: "Primary extensible code editor and IDE environment for web engineering",
     documentationUrl: "https://code.visualstudio.com",
-    badge: "Code Editor",
+    badge: "Editor",
   },
 ];
 

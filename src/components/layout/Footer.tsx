@@ -14,7 +14,7 @@ export default function Footer() {
         {/* Left Vertical Editorial Gutter */}
         <div className="hidden md:flex flex-col justify-between items-center pr-6 lg:pr-8 py-10 border-r border-neutral-200 select-none flex-shrink-0 w-14 lg:w-16">
           <div className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase font-semibold">
-            10
+            09
           </div>
           <div className="vertical-lr text-[11px] font-mono tracking-widest text-neutral-400 uppercase font-medium hover:text-black transition-colors whitespace-nowrap">
             Footer
@@ -32,10 +32,10 @@ export default function Footer() {
               MUHAMMAD RIZAL ABIDIN
             </span>
             <span className="text-xs sm:text-sm font-mono text-neutral-500 uppercase tracking-wider block mt-1">
-              WEB DEVELOPER · GRESIK, INDONESIA
+              WEB DEVELOPER
             </span>
-            <p className="text-xs sm:text-sm font-sans text-neutral-600 mt-2.5 max-w-xl">
-              Building, learning, experimenting, and getting better with every project.
+            <p className="text-xs sm:text-sm font-sans text-neutral-600 mt-2 max-w-xl">
+              Developing functional websites, expanding technical expertise, and creating practical digital solutions through thoughtful web development.
             </p>
           </div>
 
@@ -49,7 +49,7 @@ export default function Footer() {
 
             {/* Center: Location */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-neutral-500 text-[11px]">
-              <span>GRESIK, EAST JAVA, INDONESIA</span>
+              <span>GRESIK, INDONESIA</span>
             </div>
 
             {/* Right: Social & Back to Top */}
@@ -63,7 +63,7 @@ export default function Footer() {
                 GITHUB
               </a>
               <a
-                href="https://www.linkedin.com/in/muhammad-rizal-abidin"
+                href="https://linkedin.com/in/reza-fullstack"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-black active:scale-95 transition-all"

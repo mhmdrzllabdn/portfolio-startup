@@ -13,42 +13,42 @@ interface Service {
 const services: Service[] = [
   {
     title: "Website Development",
-    desc: "I can help create websites for personal projects, school or campus organizations, and small businesses. My focus is on making information easy to find and making sure the site works smoothly on different devices.",
+    desc: "I build websites tailored to your objectives, audience, and content, with an emphasis on clear structure and practical functionality.",
     details: [
-      "Personal portfolio sites, organization pages, and business profile websites",
-      "Clear page navigation so visitors can find what they need quickly",
-      "Contact forms and essential interactive sections",
-      "Clean code that is straightforward to update when your content changes",
+      "Company profile websites and informative landing pages",
+      "Well-organized page structures and intuitive navigation",
+      "Interactive elements that support clear user actions",
+      "Maintainable code that can be updated as requirements change",
     ],
   },
   {
-    title: "Web Application Development",
-    desc: "I enjoy building applications that do more than just display text and images. This includes features like managing records, organizing data in tables, handling file uploads, and creating dashboards for everyday tasks.",
+    title: "Web Information Systems",
+    desc: "I develop web-based systems that help organize documents, manage records, and make digital information easier to access and maintain.",
     details: [
-      "Document archive systems and digital record management (like my PKL Archive project)",
-      "Data tables with search, category filtering, and status badges",
-      "Forms with input validation connected to a MySQL or PostgreSQL database",
-      "Role-based login pages for admins, staff, or regular users",
+      "Web-based records archiving and catalog management",
+      "Structured data tables with instant filtering and search",
+      "Intuitive data entry forms with client-side validation",
+      "Solutions tailored to real-world operational workflows like PKL archive management",
     ],
   },
   {
-    title: "UI Implementation",
-    desc: "If you already have a layout idea, wireframe, or design reference, I can turn it into a working web interface using HTML, CSS, Tailwind CSS, and React.",
+    title: "Responsive Web Design",
+    desc: "I create responsive interfaces that adapt to different screen sizes and provide a consistent browsing experience across mobile devices, tablets, and desktops.",
     details: [
-      "Translating design layouts or sketches into responsive web pages",
-      "Building reusable React components with Tailwind CSS or Bootstrap",
-      "Making sure text, buttons, and spacing look right on both phones and laptops",
-      "Adding subtle, clean interactions like modals, tabs, and accordions",
+      "Mobile-first responsive layouts tailored for smartphones",
+      "Optimized viewing experience on tablets and iPads",
+      "Expansive typography and high readability on laptops and ultra-wide desktops",
+      "Touch-optimized navigation and accessible interaction states",
     ],
   },
   {
-    title: "Website Improvement",
-    desc: "Already have a website that feels messy on mobile, has broken layouts, or needs a new section? I can help tidy up the interface, fix frontend bugs, and add new pages.",
+    title: "Website Maintenance & Enhancements",
+    desc: "I help maintain and improve existing websites through updates, bug fixes, usability improvements, and additional features based on project requirements.",
     details: [
-      "Fixing layout issues on mobile screens and tablets",
-      "Updating page content, images, or adding new sections to an existing site",
-      "Cleaning up confusing navigation menus or form inputs",
-      "Improving page structure and basic technical SEO metadata",
+      "Content layout adjustments and typographic polish",
+      "UI bug fixes and cross-browser consistency updates",
+      "Modernizing legacy components and dependencies",
+      "Consultation on straightforward feature implementations",
     ],
   },
 ];
@@ -57,29 +57,27 @@ export default function CapabilitiesSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="services" className="bg-[#FAFAFA] text-black py-16 sm:py-24 md:py-28 border-b border-neutral-200">
+    <section id="capabilities" className="bg-[#FAFAFA] text-black py-16 sm:py-24 md:py-28 border-b border-neutral-200">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12 flex">
         {/* Left Gutter */}
         <div className="hidden md:flex flex-col justify-between items-center pr-6 lg:pr-8 py-8 border-r border-neutral-200 select-none flex-shrink-0 w-14 lg:w-16">
-          <span className="text-[11px] font-mono tracking-widest text-neutral-400 font-semibold">05</span>
+          <span className="text-[11px] font-mono tracking-widest text-neutral-400 font-semibold">04</span>
           <span className="vertical-lr text-[11px] font-mono tracking-widest text-neutral-400 uppercase font-medium hover:text-black transition-colors whitespace-nowrap">
             Services
           </span>
-          <span className="text-[11px] font-mono text-neutral-400">4 Areas</span>
+          <span className="text-[11px] font-mono text-neutral-400">4 Services</span>
         </div>
 
         {/* Content */}
         <div className="flex-1 min-w-0 pl-0 sm:pl-6 md:pl-10 lg:pl-12">
           <RevealOnScroll>
             <div className="mb-10 sm:mb-16">
-              <p className="text-xs font-mono text-neutral-500 tracking-widest uppercase mb-2 sm:mb-3">
-                Services
-              </p>
+              <p className="text-xs font-mono text-neutral-500 tracking-widest uppercase mb-2 sm:mb-3">Services</p>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-black tracking-tight leading-tight">
-                What I Can Help With
+                How I Can Help
               </h2>
-              <p className="text-sm sm:text-base text-neutral-600 mt-3 max-w-2xl font-sans leading-relaxed">
-                Here are the areas where I can help based on the tools and projects I&apos;ve actually worked with—from building a new website from scratch to setting up a web app for managing records.
+              <p className="text-sm sm:text-base text-neutral-600 mt-3 max-w-xl font-sans">
+                I provide web development services focused on usability, functionality, and maintainability. Each solution is planned around the project’s objectives and requirements.
               </p>
             </div>
           </RevealOnScroll>
@@ -94,7 +92,6 @@ export default function CapabilitiesSection() {
                     <button
                       type="button"
                       onClick={() => setOpenIdx(isOpen ? null : idx)}
-                      aria-expanded={isOpen}
                       className={`w-full flex items-center justify-between p-4 sm:p-6 text-left group hover:bg-neutral-50 active:bg-neutral-100 transition-colors cursor-pointer min-h-[56px] ${
                         isOpen ? "bg-neutral-50/70" : ""
                       }`}
@@ -107,7 +104,7 @@ export default function CapabilitiesSection() {
                           <h3 className="text-sm sm:text-lg font-heading font-bold text-black group-hover:text-black transition-colors">
                             {svc.title}
                           </h3>
-                          <p className="text-xs sm:text-sm text-neutral-600 font-sans mt-1 leading-relaxed">
+                          <p className="text-xs sm:text-sm text-neutral-600 font-sans mt-0.5 line-clamp-2 sm:line-clamp-none">
                             {svc.desc}
                           </p>
                         </div>
