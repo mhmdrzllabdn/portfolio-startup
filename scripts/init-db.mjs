@@ -18,10 +18,19 @@ async function main() {
 
   console.log(`[init-db] Connecting to database (${isRemote ? "Remote Cloud" : "Local"})...`);
 
+  const rejectUnauthorized = process.env.DB_SSL_REJECT_UNAUTHORIZED !== "false";
+
   const pool = new Pool({
     connectionString,
     connectionTimeoutMillis: 8000,
-    ...(isRemote ? { ssl: { rejectUnauthorized: false } } : {}),
+    ...(isRemote
+      ? {
+          ssl: {
+            rejectUnauthorized,
+            ...(process.env.DB_SSL_CA ? { ca: process.env.DB_SSL_CA } : {}),
+          },
+        }
+      : {}),
   });
 
   try {

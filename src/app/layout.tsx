@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
+import { headers } from "next/headers";
 import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 
@@ -59,11 +60,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Read request headers so Next.js dynamically attaches the middleware CSP nonce to scripts
+  await headers();
+
   return (
     <html lang="en" className={`${inter.variable} ${sora.variable}`}>
       <body className="bg-[#FAFAFA] text-neutral-900 min-h-screen selection:bg-neutral-900 selection:text-white antialiased relative">
