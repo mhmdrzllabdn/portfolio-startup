@@ -17,40 +17,33 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://reza.dev"),
+  metadataBase: new URL("https://mhmdrzllabdn.vercel.app"),
   title: "Muhammad Rizal Abidin — Web Developer",
   description:
-    "Portfolio of Muhammad Rizal Abidin, Web Developer focused on building functional, structured, and user-friendly websites and digital systems.",
-  keywords: [
-    "Muhammad Rizal Abidin",
-    "Rizal",
-    "Web Developer",
-    "PKL Archive Digitization",
-    "Web Development",
-    "HTML5 CSS3 JavaScript",
-    "Full-Stack Developer",
-    "Web Developer Portfolio",
-  ],
-  authors: [{ name: "Muhammad Rizal Abidin", url: "https://reza.dev" }],
+    "Personal portfolio of Muhammad Rizal Abidin (Rizal), a web developer based in Gresik, Indonesia. Explore my PKL Digital Archive Platform, web application projects, and development workflow.",
+  authors: [{ name: "Muhammad Rizal Abidin", url: "https://mhmdrzllabdn.vercel.app" }],
   openGraph: {
     title: "Muhammad Rizal Abidin — Web Developer",
-    description: "Portfolio of functional, structured, and modern websites and digital systems.",
+    description:
+      "Hi, I'm Rizal, a web developer from Gresik, Indonesia. Check out the websites and web applications I've built, including my PKL Digital Archive Platform.",
     type: "website",
     locale: "en_US",
-    siteName: "Muhammad Rizal Abidin Portfolio",
+    url: "https://mhmdrzllabdn.vercel.app",
+    siteName: "Muhammad Rizal Abidin — Portfolio",
     images: [
       {
         url: "/images/reza-portrait-editorial.jpg",
         width: 1200,
         height: 630,
-        alt: "Muhammad Rizal Abidin — Software Engineer",
+        alt: "Muhammad Rizal Abidin — Web Developer from Gresik, Indonesia",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Muhammad Rizal Abidin — Web Developer",
-    description: "Portfolio of modern websites and web applications.",
+    description:
+      "Web developer from Gresik, Indonesia. Explore my PKL Digital Archive Platform and web development projects.",
     images: ["/images/reza-portrait-editorial.jpg"],
   },
   robots: {

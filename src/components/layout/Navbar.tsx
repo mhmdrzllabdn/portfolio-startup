@@ -30,11 +30,12 @@ export default function Navbar() {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { num: "01", label: "About", href: "#about" },
-    { num: "02", label: "Solutions", href: "#work" },
-    { num: "03", label: "Services", href: "#capabilities" },
-    { num: "04", label: "Workflow", href: "#process" },
-    { num: "05", label: "Tech Stack", href: "#stack" },
+    { num: "01", label: "Home", href: "/#hero" },
+    { num: "02", label: "Projects", href: "/#projects" },
+    { num: "03", label: "About", href: "/#about" },
+    { num: "04", label: "Services", href: "/#services" },
+    { num: "05", label: "Technologies", href: "/#technologies" },
+    { num: "06", label: "Contact", href: "/#contact" },
   ];
 
   return (
@@ -55,12 +56,12 @@ export default function Navbar() {
             MUHAMMAD RIZAL ABIDIN
           </span>
           <span className="text-[10px] tracking-wider text-neutral-500 font-semibold uppercase leading-tight mt-0.5">
-            Web Developer
+            Web Developer · Gresik, ID
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-9" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Main Navigation">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -73,7 +74,7 @@ export default function Navbar() {
         </nav>
 
         {/* Desktop Action Buttons */}
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-3.5">
           <a
             href="https://github.com/mhmdrzllabdn"
             target="_blank"
@@ -84,10 +85,10 @@ export default function Navbar() {
             <GithubIcon className="w-4 h-4" />
           </a>
           <a
-            href="#contact"
+            href="/#contact"
             className="inline-flex items-center gap-2 border border-black bg-black text-white hover:bg-neutral-800 px-4 py-2 text-xs font-semibold tracking-wider transition-all hover:shadow-xs active:scale-[0.98] group"
           >
-            <span>Get In Touch</span>
+            <span>Get in Touch</span>
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
@@ -118,7 +119,7 @@ export default function Navbar() {
           <div className="lg:hidden fixed inset-x-0 top-[57px] bg-[#FAFAFA] border-b border-neutral-300 px-5 sm:px-8 py-6 shadow-xl z-50 animate-drawerSlideDown max-h-[calc(100vh-60px)] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-neutral-200 text-[10px] font-mono text-neutral-500 uppercase tracking-widest font-semibold">
               <span>NAVIGATION</span>
-              <span>PORTFOLIO 2026</span>
+              <span>RIZAL · PORTFOLIO</span>
             </div>
 
             <nav className="flex flex-col space-y-1.5" aria-label="Mobile Navigation">
@@ -142,14 +143,14 @@ export default function Navbar() {
                   className="inline-flex items-center justify-center gap-2 w-full border border-neutral-300 bg-white text-xs font-semibold tracking-wider py-3 text-neutral-800 hover:text-black hover:border-black active:scale-[0.98] transition-all"
                 >
                   <GithubIcon className="w-4 h-4" />
-                  <span>View GitHub</span>
+                  <span>GitHub Profile</span>
                 </a>
                 <a
-                  href="#contact"
+                  href="/#contact"
                   onClick={() => setMobileMenuOpen(false)}
                   className="inline-flex items-center justify-center gap-2 w-full bg-black text-white text-xs font-semibold tracking-wider py-3.5 hover:bg-neutral-800 active:scale-[0.98] transition-all shadow-xs"
                 >
-                  <span>Get In Touch</span>
+                  <span>Get in Touch</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>

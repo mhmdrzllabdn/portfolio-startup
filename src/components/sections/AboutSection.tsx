@@ -9,7 +9,7 @@ export default function AboutSection() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12 flex">
         {/* Left Gutter */}
         <div className="hidden md:flex flex-col justify-between items-center pr-6 lg:pr-8 py-8 border-r border-neutral-200 select-none flex-shrink-0 w-14 lg:w-16">
-          <span className="text-[11px] font-mono tracking-widest text-neutral-400 font-semibold">03</span>
+          <span className="text-[11px] font-mono tracking-widest text-neutral-400 font-semibold">04</span>
           <span className="vertical-lr text-[11px] font-mono tracking-widest text-neutral-400 uppercase font-medium hover:text-black transition-colors whitespace-nowrap">
             About Me
           </span>
@@ -19,41 +19,49 @@ export default function AboutSection() {
         {/* Content */}
         <div className="flex-1 min-w-0 pl-0 sm:pl-6 md:pl-10 lg:pl-12">
           <RevealOnScroll>
-            <div className="mb-10 sm:mb-16">
-              <p className="text-xs font-mono text-neutral-500 tracking-widest uppercase mb-2 sm:mb-3">About Me</p>
+            <div className="mb-10 sm:mb-14">
+              <p className="text-xs font-mono text-neutral-500 tracking-widest uppercase mb-2 sm:mb-3">
+                Background &amp; Story
+              </p>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-black tracking-tight leading-tight">
-                Who I Am
+                A Little About Me
               </h2>
             </div>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-            {/* Bio Text */}
-            <RevealOnScroll delayMs={60}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
+            {/* Personal Story Text */}
+            <RevealOnScroll delayMs={60} className="lg:col-span-7">
               <div className="space-y-4 sm:space-y-5 text-neutral-700 text-sm sm:text-base leading-relaxed font-sans">
                 <p>
-                  I am <strong className="text-black font-semibold">Muhammad Rizal Abidin</strong>, a web developer with an interest in building websites and web-based information systems.
+                  I&apos;m <strong className="text-black font-semibold">Muhammad Rizal Abidin</strong>—most people call me <strong className="text-black font-semibold">Rizal</strong>—a web developer from Gresik, Indonesia, who enjoys learning how technology can solve everyday problems.
                 </p>
                 <p>
-                  One of my projects is a digital archive platform for internship (PKL) records. Through this work, I gained experience translating requirements into practical features, organizing application data, and developing solutions around user needs.
+                  My interest in web development grew out of curiosity about how the websites and apps we use every day actually work behind the scenes. Instead of only reading tutorials, I found that I learn best by experimenting with code and building projects of my own from scratch.
                 </p>
                 <p>
-                  I continue to improve my technical skills and explore better approaches to web development. My goal is to build applications that are functional, accessible, reliable, and straightforward to maintain.
+                  One project that has been a major learning experience for me is building a <strong className="text-black font-semibold">digital archive platform for student internship (PKL) records</strong>. Working on it introduced me to how different layers of an application fit together—from designing relational database tables and handling file uploads to building screens that teachers and students can use without confusion.
+                </p>
+                <p>
+                  Right now, I&apos;m continuing to sharpen my skills with React, TypeScript, Node.js, and SQL databases. I still have plenty to learn, and that&apos;s honestly what makes web development exciting to me. Every project gives me a chance to figure out something new and get better at building software that genuinely helps people.
                 </p>
               </div>
             </RevealOnScroll>
 
-            {/* Info Table */}
-            <RevealOnScroll delayMs={120}>
+            {/* Quick Facts Table */}
+            <RevealOnScroll delayMs={120} className="lg:col-span-5">
               <div className="space-y-4 sm:space-y-5">
-                <h3 className="text-xs font-mono text-neutral-500 tracking-widest uppercase">Quick Overview</h3>
+                <h3 className="text-xs font-mono text-neutral-500 tracking-widest uppercase">
+                  At a Glance
+                </h3>
                 <div className="border border-neutral-200 divide-y divide-neutral-200 bg-white shadow-xs">
                   {[
                     { label: "Name", value: "Muhammad Rizal Abidin" },
-                    { label: "Location", value: "Gresik, Indonesia" },
-                    { label: "Focus", value: "Web Development" },
-                    { label: "Featured Project", value: "PKL Digital Archive Platform" },
-                    { label: "Languages", value: "English, Indonesian" },
+                    { label: "Based In", value: "Gresik, East Java, Indonesia" },
+                    { label: "Role", value: "Web Developer" },
+                    { label: "Key Project", value: "PKL Digital Archive Platform" },
+                    { label: "Currently Exploring", value: "Full-Stack React, Next.js & SQL" },
+                    { label: "Languages", value: "Indonesian & English" },
                   ].map((row) => (
                     <div
                       key={row.label}
@@ -72,28 +80,34 @@ export default function AboutSection() {
             </RevealOnScroll>
           </div>
 
-          {/* Principles */}
+          {/* Working Principles: How I Approach My Work */}
           <RevealOnScroll delayMs={160}>
             <div className="mt-12 sm:mt-20 pt-8 sm:pt-10 border-t border-neutral-200">
-              <h3 className="text-xs font-mono text-neutral-500 tracking-widest uppercase mb-6 sm:mb-8">
-                My Working Principles
-              </h3>
+              <div className="mb-6 sm:mb-8">
+                <p className="text-xs font-mono text-neutral-500 tracking-widest uppercase mb-1.5">
+                  Working Mindset
+                </p>
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-heading font-extrabold text-black tracking-tight">
+                  How I Approach My Work
+                </h3>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
                 {[
                   {
                     num: "01",
-                    title: "Quality & Cleanliness",
-                    desc: "I prioritize readable, well-organized code that is easier to understand, maintain, and extend as project requirements evolve.",
+                    title: "Learn by Building",
+                    desc: "Reading documentation is helpful, but concepts really click for me when I build something real. Trying things out, hitting bugs, and fixing them is how I understand how a technology actually works.",
                   },
                   {
                     num: "02",
-                    title: "Clear Communication",
-                    desc: "I value clear communication throughout the development process, from discussing requirements and setting expectations to reviewing progress and final deliverables.",
+                    title: "Keep Things Understandable",
+                    desc: "Whether it's the folder structure in my code or the buttons on a webpage, I try to keep things simple and clear. If I open a project months later—or someone else uses the interface—it shouldn't feel confusing.",
                   },
                   {
                     num: "03",
-                    title: "Continuous Learning",
-                    desc: "I continuously develop my technical knowledge and explore relevant web technologies to improve the quality and effectiveness of my work.",
+                    title: "Improve Along the Way",
+                    desc: "Every project teaches me what I could do better next time. I treat each build as a step forward—refining how I structure databases, write components, and handle edge cases as my skills grow.",
                   },
                 ].map((item) => (
                   <div

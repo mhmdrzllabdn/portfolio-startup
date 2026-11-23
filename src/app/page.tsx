@@ -2,6 +2,7 @@ import React from "react";
 import Navbar from "@/components/layout/Navbar";
 import HeroSection from "@/components/sections/HeroSection";
 import FeaturedProjects from "@/components/sections/FeaturedProjects";
+import SelectedProjects from "@/components/sections/SelectedProjects";
 import AboutSection from "@/components/sections/AboutSection";
 import CapabilitiesSection from "@/components/sections/CapabilitiesSection";
 import ProcessTimeline from "@/components/sections/ProcessTimeline";
@@ -10,6 +11,7 @@ import TechnologyStack from "@/components/sections/TechnologyStack";
 import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/ui/ScrollProgress";
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 flex flex-col relative selection:bg-black selection:text-white">
@@ -24,29 +26,32 @@ export default function Home() {
         {/* 2. Hero Section */}
         <HeroSection />
 
-        {/* 3. Featured Solutions & Simulation */}
+        {/* 3. What I Like to Build (Focus Areas & Interactive Preview) */}
         <FeaturedProjects />
 
-        {/* 4. About Me & Bio */}
+        {/* 4. Selected Projects (Real Project Showcase) */}
+        <SelectedProjects />
+
+        {/* 5. A Little About Me & How I Approach My Work */}
         <AboutSection />
 
-        {/* 5. Services & Capabilities */}
+        {/* 6. What I Can Help With (Services) */}
         <CapabilitiesSection />
 
-        {/* 6. Development Workflow / Process */}
+        {/* 7. My Development Process (Workflow) */}
         <ProcessTimeline />
 
-        {/* 7. Frequently Asked Questions (FAQ) */}
+        {/* 8. Common Questions (FAQ) */}
         <FaqSection />
 
-        {/* 8. Tech Stack & Engineering Tools */}
+        {/* 9. Technologies I Use */}
         <TechnologyStack />
 
-        {/* 9. Contact Section */}
+        {/* 10. Have an Idea? Let's Talk. (Contact) */}
         <ContactSection />
       </main>
 
-      {/* 10. Footer */}
+      {/* 11. Footer */}
       <Footer />
     </div>
   );

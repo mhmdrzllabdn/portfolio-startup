@@ -2,37 +2,55 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 /**
+ * Constant-time string comparison safe for Edge Runtime
+ */
+function timingSafeEqualStr(a: string, b: string): boolean {
+  if (a.length !== b.length) {
+    return false;
+  }
+  let mismatch = 0;
+  for (let i = 0; i < a.length; i++) {
+    mismatch |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return mismatch === 0;
+}
+
+/**
  * Security & Access Control Middleware
- * - Enforces role-based authorization for administrative pathways (prevents IDOR/BOLA)
- * - Restricts unauthorized or 'guest' roles from sensitive records like /admin/users
+ * - Enforces server-verified token authorization for administrative pathways (prevents IDOR/BOLA & cookie forgery)
+ * - Fails closed when ADMIN_SECRET_TOKEN is not configured
  */
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Protect administrative routes and APIs
   if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
+    const adminSecret = process.env.ADMIN_SECRET_TOKEN;
     const authHeader = request.headers.get("authorization");
-    const roleCookie = request.cookies.get("user_role")?.value;
-    const sessionToken = request.cookies.get("session_token")?.value;
+    const bearerToken = authHeader?.startsWith("Bearer ")
+      ? authHeader.slice(7).trim()
+      : null;
+    const sessionToken = request.cookies.get("session_token")?.value?.trim();
+    const candidateToken = bearerToken || sessionToken || "";
 
-    // Check presence of valid authentication
-    const hasAuth = Boolean(sessionToken || authHeader);
-    const role = roleCookie?.toLowerCase() || "guest";
+    // Fail closed if ADMIN_SECRET_TOKEN is not set or token does not match
+    const isAuthenticated =
+      Boolean(adminSecret && adminSecret.length >= 32 && candidateToken) &&
+      timingSafeEqualStr(candidateToken, adminSecret as string);
 
-    // Reject unauthenticated requests or 'guest' roles
-    if (!hasAuth || role === "guest" || role !== "admin") {
+    if (!isAuthenticated) {
       if (pathname.startsWith("/api/")) {
         return NextResponse.json(
           {
             success: false,
             error: "Forbidden",
-            message: "Access denied. Role 'guest' or unauthenticated users cannot access administrative resources.",
+            message: "Access denied. Valid administrative credentials are required.",
           },
           { status: 403 }
         );
       }
 
-      // Redirect browser requests to login or unauthorized landing
+      // Redirect browser requests to unauthorized landing
       const url = request.nextUrl.clone();
       url.pathname = "/";
       url.searchParams.set("error", "unauthorized");

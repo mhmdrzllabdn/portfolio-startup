@@ -11,29 +11,29 @@ interface FaqItem {
 
 const faqs: FaqItem[] = [
   {
-    question: "How long does it take to develop a website?",
+    question: "How long does it take to build a website?",
     answer:
-      "The development timeline depends on the project’s scope, number of pages, required features, and technical complexity. Once the requirements have been discussed, I can provide a more realistic estimate and outline the main milestones.",
+      "It depends on what we're building. A simple personal or business profile website with a few pages usually takes around 1 to 2 weeks. If the project involves a database, user login, or custom workflows (like an archive system), it will take longer depending on the number of features. Once we talk about your idea, I'll give you an honest estimate before we start.",
   },
   {
     question: "Are you available for freelance projects?",
     answer:
-      "I am open to discussing freelance and contract projects, depending on availability and project requirements. You can share your objectives, expected timeline, and project details so we can determine whether the project is a suitable fit.",
+      "Yes, I'm open to freelance projects and collaborations depending on my current schedule. Feel free to send me a message with what you have in mind, and I'll let you know right away if it's something I can take on.",
   },
   {
-    question: "Will the developed website be fully responsive?",
+    question: "Will my website work on mobile devices?",
     answer:
-      "Responsive design is considered throughout the development process. I aim to ensure that websites remain functional and easy to navigate across mobile devices, tablets, and desktop screens.",
+      "Definitely. Most people browse on their phones, so I always build and test pages to make sure text is easy to read, buttons are easy to tap, and layouts adjust properly on mobile screens, tablets, and laptops.",
   },
   {
-    question: "Can you help improve or maintain an existing website?",
+    question: "Can you improve an existing website?",
     answer:
-      "Yes. Depending on the website’s current condition and technical requirements, I can assist with bug fixes, interface improvements, feature updates, and other maintenance tasks.",
+      "Yes. If you already have a website that needs layout fixes, mobile responsiveness improvements, content updates, or a new feature added, we can take a look at your current code and figure out the best way to update it.",
   },
   {
-    question: "What happens if issues arise after project delivery?",
+    question: "What happens after the project is completed?",
     answer:
-      "If an issue occurs after delivery, you can contact me with the relevant details. Any follow-up fixes, maintenance, or additional support will be handled according to the agreed project terms.",
+      "Once the website is finished and reviewed, I help with putting it online or handing over all the source code and files cleanly. If you run into a bug from my code after launch or need small adjustments, just reach out and I'll help sort it out.",
   },
 ];
 
@@ -46,10 +46,10 @@ export default function FaqSection() {
         {/* Left Vertical Editorial Gutter */}
         <div className="hidden md:flex flex-col justify-between items-center pr-6 lg:pr-8 py-8 border-r border-neutral-200 select-none flex-shrink-0 w-14 lg:w-16">
           <div className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase font-semibold">
-            06
+            07
           </div>
           <div className="vertical-lr text-[11px] font-mono tracking-widest text-neutral-400 uppercase font-medium hover:text-black transition-colors whitespace-nowrap">
-            FAQ
+            Questions
           </div>
           <div className="text-[11px] font-mono text-neutral-400 font-semibold tracking-wider">
             FAQ
@@ -61,13 +61,13 @@ export default function FaqSection() {
           <RevealOnScroll>
             <div className="pb-6 sm:pb-8 border-b border-neutral-200 mb-8 sm:mb-12">
               <p className="text-xs font-mono text-neutral-500 tracking-widest uppercase mb-2 sm:mb-3">
-                Frequently Asked Questions
+                FAQ
               </p>
               <h2 className="text-2xl sm:text-4xl md:text-5xl font-heading font-extrabold text-black tracking-tight leading-tight">
-                Questions &amp; Answers
+                Common Questions
               </h2>
               <p className="text-sm sm:text-base text-neutral-600 max-w-xl mt-3 leading-relaxed font-sans">
-                This section addresses common questions about project timelines, website development, maintenance, and collaboration.
+                A few straightforward answers to questions people often ask before starting a project together.
               </p>
             </div>
           </RevealOnScroll>
@@ -82,6 +82,7 @@ export default function FaqSection() {
                     <button
                       type="button"
                       onClick={() => setOpenIdx(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
                       className={`w-full flex items-center justify-between p-4 sm:p-6 text-left hover:bg-neutral-50 active:bg-neutral-100 transition-colors cursor-pointer group min-h-[52px] ${
                         isOpen ? "bg-neutral-50/70" : ""
                       }`}
@@ -118,13 +119,13 @@ export default function FaqSection() {
           <div className="mt-8 pt-6 border-t border-neutral-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-neutral-500">
             <div className="flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-black flex-shrink-0" />
-              <span>HAVE A QUESTION NOT LISTED HERE?</span>
+              <span>HAVE ANOTHER QUESTION IN MIND?</span>
             </div>
             <a
               href="#contact"
               className="font-bold text-black hover:underline active:scale-[0.98] transition-all"
             >
-              CONTACT ME DIRECTLY →
+              SEND ME A MESSAGE →
             </a>
           </div>
         </div>
