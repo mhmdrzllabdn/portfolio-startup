@@ -4,17 +4,8 @@
 CREATE DATABASE IF NOT EXISTS `reza_portfolio` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `reza_portfolio`;
 
--- 1. Drop existing tables if re-initializing
-SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS `project_technologies`;
-DROP TABLE IF EXISTS `contact_messages`;
-DROP TABLE IF EXISTS `posts`;
-DROP TABLE IF EXISTS `projects`;
-DROP TABLE IF EXISTS `technologies`;
-SET FOREIGN_KEY_CHECKS = 1;
-
--- 2. Create Tables
-CREATE TABLE `projects` (
+-- 1. Create Tables Safely (Non-destructive: never drops existing data)
+CREATE TABLE IF NOT EXISTS `projects` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `title` VARCHAR(150) NOT NULL,
     `slug` VARCHAR(180) NOT NULL UNIQUE,
@@ -35,7 +26,7 @@ CREATE TABLE `projects` (
     `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE `technologies` (
+CREATE TABLE IF NOT EXISTS `technologies` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `name` VARCHAR(100) NOT NULL,
     `category` ENUM('language', 'frontend', 'backend', 'database', 'devops', 'testing', 'security', 'tool', 'other') NOT NULL,
@@ -44,7 +35,7 @@ CREATE TABLE `technologies` (
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE `project_technologies` (
+CREATE TABLE IF NOT EXISTS `project_technologies` (
     `project_id` INT NOT NULL,
     `technology_id` INT NOT NULL,
     PRIMARY KEY (`project_id`, `technology_id`),
@@ -52,7 +43,7 @@ CREATE TABLE `project_technologies` (
     CONSTRAINT `fk_proj_tech_tech` FOREIGN KEY (`technology_id`) REFERENCES `technologies` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE `contact_messages` (
+CREATE TABLE IF NOT EXISTS `contact_messages` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `project_id` INT NULL,
     `name` VARCHAR(120) NOT NULL,
@@ -66,7 +57,7 @@ CREATE TABLE `contact_messages` (
     CONSTRAINT `fk_contact_proj` FOREIGN KEY (`project_id`) REFERENCES `projects` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE `posts` (
+CREATE TABLE IF NOT EXISTS `posts` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `project_id` INT NULL,
     `title` VARCHAR(180) NOT NULL,
@@ -82,7 +73,7 @@ CREATE TABLE `posts` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 3. Seed Data
-INSERT INTO `projects` (`id`, `title`, `slug`, `category`, `summary`, `description`, `problem`, `solution`, `cover_image`, `live_url`, `repo_url`, `status`, `is_featured`, `sort_order`, `start_date`, `end_date`) VALUES
+INSERT IGNORE INTO `projects` (`id`, `title`, `slug`, `category`, `summary`, `description`, `problem`, `solution`, `cover_image`, `live_url`, `repo_url`, `status`, `is_featured`, `sort_order`, `start_date`, `end_date`) VALUES
 (1, 'AUREO STUDIO', 'aureo-studio', 'FULL-STACK WEB APPLICATION', 
  'Architectural workspace and modular project management platform built for distributed design and engineering teams.',
  'Aureo Studio is a full-stack collaboration platform designed to bridge technical engineering diagrams with design asset pipelines. Engineered with an event-driven architecture, optimistic UI updates, and role-based workspace permissions.',
@@ -112,7 +103,7 @@ INSERT INTO `projects` (`id`, `title`, `slug`, `category`, `summary`, `descripti
  '/images/project-nexus.svg', 'https://nexus-finance.demo.app', 'https://github.com/mhmdrzllabdn/nexus-finance', 'completed', 1, 4, '2023-01-10', '2023-11-28');
 
 -- Seed Technologies (40 items matching specification)
-INSERT INTO `technologies` (`id`, `name`, `category`, `description`, `documentation_url`) VALUES
+INSERT IGNORE INTO `technologies` (`id`, `name`, `category`, `description`, `documentation_url`) VALUES
 (1, 'TypeScript', 'language', 'Pengembangan aplikasi web dengan type safety', 'https://www.typescriptlang.org'),
 (2, 'JavaScript', 'language', 'Interaktivitas web dan pengembangan server', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript'),
 (3, 'Python', 'language', 'Backend, automation, dan scripting', 'https://www.python.org'),
@@ -155,7 +146,7 @@ INSERT INTO `technologies` (`id`, `name`, `category`, `description`, `documentat
 (40, 'Sentry', 'tool', 'Pemantauan error aplikasi', 'https://sentry.io');
 
 -- Seed Project Technologies
-INSERT INTO `project_technologies` (`project_id`, `technology_id`) VALUES
+INSERT IGNORE INTO `project_technologies` (`project_id`, `technology_id`) VALUES
 (1, 1), (1, 7), (1, 8), (1, 11), (1, 16), (1, 18), (1, 20), (1, 21),
 (2, 1), (2, 11), (2, 13), (2, 16), (2, 18), (2, 21), (2, 27),
 (3, 1), (3, 7), (3, 8), (3, 11), (3, 21), (3, 22),

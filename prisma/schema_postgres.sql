@@ -29,15 +29,8 @@ EXCEPTION
     WHEN duplicate_object THEN null;
 END $$;
 
--- 2. Drop existing tables if re-initializing
-DROP TABLE IF EXISTS project_technologies CASCADE;
-DROP TABLE IF EXISTS contact_messages CASCADE;
-DROP TABLE IF EXISTS posts CASCADE;
-DROP TABLE IF EXISTS projects CASCADE;
-DROP TABLE IF EXISTS technologies CASCADE;
-
--- 3. Create Tables
-CREATE TABLE projects (
+-- 2. Create Tables Safely (Non-destructive: never drops existing production data)
+CREATE TABLE IF NOT EXISTS projects (
     id SERIAL PRIMARY KEY,
     title VARCHAR(150) NOT NULL,
     slug VARCHAR(180) UNIQUE NOT NULL,
@@ -58,7 +51,7 @@ CREATE TABLE projects (
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE technologies (
+CREATE TABLE IF NOT EXISTS technologies (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     category technology_category NOT NULL,
@@ -68,13 +61,13 @@ CREATE TABLE technologies (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE project_technologies (
+CREATE TABLE IF NOT EXISTS project_technologies (
     project_id INT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
     technology_id INT NOT NULL REFERENCES technologies(id) ON DELETE CASCADE,
     PRIMARY KEY (project_id, technology_id)
 );
 
-CREATE TABLE contact_messages (
+CREATE TABLE IF NOT EXISTS contact_messages (
     id SERIAL PRIMARY KEY,
     project_id INT REFERENCES projects(id) ON DELETE SET NULL,
     name VARCHAR(120) NOT NULL,
@@ -87,7 +80,7 @@ CREATE TABLE contact_messages (
     replied_at TIMESTAMP
 );
 
-CREATE TABLE posts (
+CREATE TABLE IF NOT EXISTS posts (
     id SERIAL PRIMARY KEY,
     project_id INT REFERENCES projects(id) ON DELETE SET NULL,
     title VARCHAR(180) NOT NULL,
@@ -129,9 +122,10 @@ INSERT INTO projects (id, title, slug, category, summary, description, problem, 
  'Nexus Finance is a mission-critical web application that demonstrates rigorous financial engineering principles: strictly balanced double-entry accounting records, idempotent API transactions, and sub-second market data visualization.',
  'Financial applications risk race conditions and ledger discrepancies when processing concurrent payments without strict serializability.',
  'Implemented an ACID-compliant double-entry ledger database schema with PostgreSQL row-level locks, idempotent request tokens, and a clean responsive client interface.',
- '/images/project-nexus.svg', 'https://nexus-finance.demo.app', 'https://github.com/mhmdrzllabdn/nexus-finance', 'completed', true, 4, '2023-01-10', '2023-11-28');
+ '/images/project-nexus.svg', 'https://nexus-finance.demo.app', 'https://github.com/mhmdrzllabdn/nexus-finance', 'completed', true, 4, '2023-01-10', '2023-11-28')
+ON CONFLICT (id) DO NOTHING;
 
-SELECT setval('projects_id_seq', (SELECT MAX(id) FROM projects));
+SELECT setval('projects_id_seq', COALESCE((SELECT MAX(id) FROM projects), 1));
 
 -- Seed Technologies (40 items matching specification)
 INSERT INTO technologies (id, name, category, description, documentation_url) VALUES
@@ -174,13 +168,15 @@ INSERT INTO technologies (id, name, category, description, documentation_url) VA
 (37, 'GitHub', 'tool', 'Kolaborasi dan pengelolaan kode', 'https://github.com'),
 (38, 'VS Code', 'tool', 'Code editor', 'https://code.visualstudio.com'),
 (39, 'pnpm', 'tool', 'Package manager JavaScript/TypeScript', 'https://pnpm.io'),
-(40, 'Sentry', 'tool', 'Pemantauan error aplikasi', 'https://sentry.io');
+(40, 'Sentry', 'tool', 'Pemantauan error aplikasi', 'https://sentry.io')
+ON CONFLICT (id) DO NOTHING;
 
-SELECT setval('technologies_id_seq', (SELECT MAX(id) FROM technologies));
+SELECT setval('technologies_id_seq', COALESCE((SELECT MAX(id) FROM technologies), 1));
 
 -- Seed Project Technologies Relations
 INSERT INTO project_technologies (project_id, technology_id) VALUES
 (1, 1), (1, 7), (1, 8), (1, 11), (1, 16), (1, 18), (1, 20), (1, 21),
 (2, 1), (2, 11), (2, 13), (2, 16), (2, 18), (2, 21), (2, 27),
 (3, 1), (3, 7), (3, 8), (3, 11), (3, 21), (3, 22),
-(4, 1), (4, 6), (4, 7), (4, 8), (4, 16), (4, 20), (4, 27);
+(4, 1), (4, 6), (4, 7), (4, 8), (4, 16), (4, 20), (4, 27)
+ON CONFLICT (project_id, technology_id) DO NOTHING;

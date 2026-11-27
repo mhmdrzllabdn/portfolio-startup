@@ -23,6 +23,8 @@ async function main() {
   const pool = new Pool({
     connectionString,
     connectionTimeoutMillis: 8000,
+    query_timeout: 15000,
+    statement_timeout: 15000,
     ...(isRemote
       ? {
           ssl: {
@@ -32,6 +34,7 @@ async function main() {
         }
       : {}),
   });
+  pool.on("error", () => {});
 
   try {
     const client = await pool.connect();
